@@ -63,7 +63,7 @@ class CamsAttendance(http.Controller):
         )
         if service_tag and isinstance(service_tag, Response):
             return service_tag
-        if res := self._has_duplicate_punch(employee.id, att_time_obj_gmt, punch_state):
+        if res := self._has_duplicate_punch(employee.id, att_time_obj_gmt, split_attendance_time):
             return res
         handle_direction = getattr(self, f"handle_direction_{direction}")
         punch = self._get_punch(
@@ -92,8 +92,9 @@ class CamsAttendance(http.Controller):
         )
 
     def _database_exists(self, database_name):
-        query = "SELECT 0 FROM pg_database where datname = '%s'" % database_name
-        request.env.cr.execute(query)
+        request.env.cr.execute(
+            "SELECT 0 FROM pg_database WHERE datname = %s", [database_name]
+        )
         return request.env.cr.fetchone()
 
     def _validate_database_name(self, database_name):
@@ -131,7 +132,7 @@ class CamsAttendance(http.Controller):
             direction = (
                 request.env["ir.config_parameter"]
                 .sudo()
-                .get_param("odoo-biometric-attendance.entry_strategy")
+                .get_str("odoo-biometric-attendance.entry_strategy")
                 or default_direction
             )
             return direction
@@ -256,15 +257,38 @@ class CamsAttendance(http.Controller):
             )
         return service_tag
 
-    def _has_duplicate_punch(self, employee_id, att_time_obj_gmt, punch_state):
-        search_domain = [
-            ("employee_id", "=", employee_id),
-            "|",
-            ("check_in", "=", att_time_obj_gmt),
-            ("check_out", "=", att_time_obj_gmt),
-        ]
-        is_duplicate = (
-            request.env["hr.attendance"].sudo().search_count(search_domain) > 0
+    # Odoo 20 time rules create extra hr.attendance rows (overtime outputs,
+    # linked through source_attendance_id) and cut the source row back to the
+    # scheduled end. Only source rows are device punches.
+    PUNCH_DOMAIN = [("source_attendance_id", "=", False), ("time_rule_id", "=", False)]
+
+    @staticmethod
+    def _real_span(attendance):
+        """(check_in, check_out) as punched, merging time-rule outputs back in."""
+        rows = attendance | attendance.overtime_attendance_ids
+        check_in = min(rows.filtered("check_in").mapped("check_in"), default=False)
+        check_out = (
+            max(rows.filtered("check_out").mapped("check_out"))
+            if attendance.check_out else False
+        )
+        return check_in, check_out
+
+    def _day_punch_records(self, employee_id, start_day, end_day):
+        return request.env["hr.attendance"].sudo().search(
+            [("employee_id", "=", employee_id)] + self.PUNCH_DOMAIN + [
+                "|",
+                "&", ("check_in", ">=", start_day), ("check_in", "<=", end_day),
+                "&", ("check_out", ">=", start_day), ("check_out", "<=", end_day),
+            ]
+        )
+
+    def _has_duplicate_punch(self, employee_id, att_time_obj, attendance_time):
+        att_utc = att_time_obj + self._get_gmt_delta(attendance_time)
+        start_day = self._get_day_gmt(att_time_obj, attendance_time)
+        end_day = self._get_day_gmt(att_time_obj, attendance_time, start=False)
+        is_duplicate = any(
+            att_utc in self._real_span(att)
+            for att in self._day_punch_records(employee_id, start_day, end_day)
         )
         if is_duplicate:
             return self._create_response(
@@ -291,32 +315,33 @@ class CamsAttendance(http.Controller):
         end_day = self._get_day_gmt(att_time_obj, attendance_time, start=False)
         att_time_obj_gmt = att_time_obj + self._get_gmt_delta(attendance_time)
 
-        attendances = (
-            request.env["hr.attendance"]
-            .sudo()
-            .search(
-                [
-                    ("employee_id", "=", employee_id),
-                    "|",
-                    "&",
-                    ("check_in", ">=", start_day),
-                    ("check_in", "<=", end_day),
-                    "&",
-                    ("check_out", ">=", start_day),
-                    ("check_out", "<=", end_day),
-                ]
-            )
-        )
-        
+        attendances = self._day_punch_records(employee_id, start_day, end_day)
+
         punch_list = {att_time_obj_gmt: punch_state}
         for att in attendances:
-            if att.check_in:
-                punch_list[att.check_in] = "check_in"
-            if att.check_out:
-                punch_list[att.check_out] = "check_out"
+            check_in, check_out = self._real_span(att)
+            if check_in:
+                punch_list[check_in] = "check_in"
+            if check_out:
+                punch_list[check_out] = "check_out"
 
-        attendances.unlink()
+        # Drop the day's rows (and their time-rule outputs); they are rebuilt
+        # from punch_list and the time rules run again on the new rows.
+        (attendances | attendances.overtime_attendance_ids).unlink()
         return punch_list
+
+    @staticmethod
+    def _replay_model():
+        """hr.attendance for replaying a day's punches with Odoo 20 time rules
+        paused: each intermediate check_out write would otherwise leave stale
+        overtime rows behind."""
+        return request.env["hr.attendance"].sudo().with_context(skip_time_rules=True)
+
+    def _apply_time_rules(self, employee_id, start_day, end_day):
+        """Run the time rules and tolerance policy once on the final rows."""
+        attendances = self._day_punch_records(employee_id, start_day, end_day)
+        attendances._trigger_time_rules()
+        attendances._update_tolerance_state()
 
     def handle_direction_1(
         self,
@@ -333,11 +358,11 @@ class CamsAttendance(http.Controller):
 
         for date in sorted(punch.keys()):
             attendance = (
-                request.env["hr.attendance"]
-                .sudo()
+                self._replay_model()
                 .search(
                     [
                         ("employee_id", "=", employee_id),
+                        *self.PUNCH_DOMAIN,
                         ("check_in", ">=", start_day),
                         ("check_in", "<=", end_day),
                     ],
@@ -347,7 +372,7 @@ class CamsAttendance(http.Controller):
             )
 
             if not attendance:
-                request.env["hr.attendance"].sudo().create(
+                self._replay_model().create(
                     {
                         "employee_id": employee_id,
                         "check_in": date,
@@ -357,6 +382,7 @@ class CamsAttendance(http.Controller):
             elif attendance.check_in:
                 attendance.check_out = date
 
+        self._apply_time_rules(employee_id, start_day, end_day)
         return self._create_response(Status.DONE, 200)
 
     def handle_direction_2(
@@ -374,7 +400,7 @@ class CamsAttendance(http.Controller):
 
         for date in sorted(punch.keys()):
             if punch[date] == "check_in":
-                request.env["hr.attendance"].sudo().create(
+                self._replay_model().create(
                     {
                         "employee_id": employee_id,
                         "check_in": date,
@@ -383,11 +409,11 @@ class CamsAttendance(http.Controller):
                 )
             elif punch[date] == "check_out":
                 attendance = (
-                    request.env["hr.attendance"]
-                    .sudo()
+                    self._replay_model()
                     .search(
                         [
                             ("employee_id", "=", employee_id),
+                            *self.PUNCH_DOMAIN,
                             ("check_in", ">=", start_day),
                             ("check_in", "<=", end_day),
                         ],
@@ -400,7 +426,7 @@ class CamsAttendance(http.Controller):
                     attendance.check_out = date
                 else:
                     check_in_time = date - timedelta(seconds=1)
-                    attendance = request.env["hr.attendance"].sudo().create(
+                    attendance = self._replay_model().create(
                         {
                             "employee_id": employee_id,
                             "check_in": check_in_time,
@@ -408,13 +434,14 @@ class CamsAttendance(http.Controller):
                         }
                     )
                     attendance.check_out = date
-                    # request.env["hr.attendance"].sudo().create(
+                    # self._replay_model().create(
                     #     {
                     #         "employee_id": employee_id,
                     #         "check_out": date,
                     #         "biometric_device_id": machine_id,
                     #     }
                     # )
+        self._apply_time_rules(employee_id, start_day, end_day)
         return self._create_response(Status.DONE, 200)
 
     def handle_direction_3(
@@ -432,11 +459,11 @@ class CamsAttendance(http.Controller):
 
         for date in sorted(punch.keys()):
             attendance = (
-                request.env["hr.attendance"]
-                .sudo()
+                self._replay_model()
                 .search(
                     [
                         ("employee_id", "=", employee_id),
+                        *self.PUNCH_DOMAIN,
                         ("check_in", ">=", start_day),
                         ("check_in", "<=", end_day),
                     ],
@@ -446,7 +473,7 @@ class CamsAttendance(http.Controller):
             )
 
             if not attendance or (attendance.check_in and attendance.check_out):
-                request.env["hr.attendance"].sudo().create(
+                self._replay_model().create(
                     {
                         "employee_id": employee_id,
                         "check_in": date,
@@ -456,4 +483,5 @@ class CamsAttendance(http.Controller):
             elif attendance.check_in and not attendance.check_out:
                 attendance.check_out = date
 
+        self._apply_time_rules(employee_id, start_day, end_day)
         return self._create_response(Status.DONE, 200)

@@ -44,7 +44,7 @@ https://camsunit.com/application/biometric-web-api.html#api_cost.
         "static/description/banner.png",
         ],
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "views/res_config_settings_views.xml",
         "views/device_service_tag_views.xml",
         "views/hr_attendance_views.xml",

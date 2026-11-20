@@ -6,11 +6,6 @@ class HrAttendance(models.Model):
     _inherit = "hr.attendance"
 
     biometric_device_id = fields.Char(string="Biometric Device ID")
-    worked_hours = fields.Float(
-        compute="_compute_worked_hours",
-        store=True,
-        readonly=True,
-    )
 
     # Override the default check_in
     check_in = fields.Datetime(default=False, required=False)
@@ -43,12 +38,3 @@ class HrAttendance(models.Model):
             if attendance.check_out:
                 display_name += " "
             attendance.display_name = display_name
-
-    @api.depends("check_in", "check_out")
-    def _compute_worked_hours(self):
-        for attendance in self:
-            if attendance.check_in and attendance.check_out:
-                delta = attendance.check_out - attendance.check_in
-                attendance.worked_hours = delta.total_seconds() / 3600.0
-            else:
-                attendance.worked_hours = 0.0
