@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     "name": "Zkteco, eSSL, Cams Biometrics Integration Module with HR Attendance",
-    "version": "1.0",
+    "version": "20.0.1.0",
     "category": "Generic Modules/Human Resources",
     "sequence": 50,
     "summary": "Syncronize employee attendances with biometric devices",
@@ -34,7 +34,7 @@ https://camsunit.com/application/biometric-web-api.html#api_cost.
     """,
     "author": "Cams Biometrics",
     "category": "Generic Modules/Human Resources",
-    "version": "1.0",
+    "version": "20.0.1.0",
     "license": "AGPL-3",
     "company": "Cams Biometrics",
     "website": "https://www.camsunit.com",
