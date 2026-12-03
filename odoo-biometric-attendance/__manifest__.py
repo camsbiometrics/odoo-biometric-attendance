@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 {
-    "name": "Biometric Attendance v1 (Deprecated) - ZKTeco, eSSL, Cams Biometrics Integration with Odoo HR Attendance",
+    "name": "Biometric Attendance v1 (Deprecated) – use v2 for Odoo 19.0",
     "version": "1.0",
     "category": "Generic Modules/Human Resources",
     "sequence": 50,

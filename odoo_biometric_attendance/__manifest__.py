@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 {
-    "name": "Biometric Attendance - ZKTeco, eSSL, Cams Biometrics Device Integration with Odoo HR Attendance",
+    "name": "Biometric Attendance for Odoo – ZKTeco, Hikvision, Suprema, eSSL & 90+ Brands",
     "version": "1.0",
     "category": "Generic Modules/Human Resources",
     "sequence": 50,
