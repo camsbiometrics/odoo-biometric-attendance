@@ -139,6 +139,28 @@
   <a class="cams-link" href="https://forum.camsbiometrics.com/api-activation-and-api-license-understanding-the-charges-for-biometric-device-integration/" style="color:#714b67;font-weight:700;text-decoration:none;">API Activation &amp; License guide &rarr;</a>
 </div>
 
+<!-- ================= ODOO 20 BUILT-IN API ================= -->
+<div style="border:1px solid #e9dfe6;border-radius:14px;padding:26px;margin-bottom:46px;">
+  <p style="color:#714b67;font-weight:800;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;margin:0 0 8px 0;">For developers &bull; Odoo 20</p>
+  <h2 style="font-size:24px;font-weight:800;color:#1f2937;margin:0 0 10px 0;">Two ways to get punches into Odoo 20</h2>
+  <div class="cams-g2" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+    <div style="border:1px solid #e5e7eb;border-top:4px solid #15803d;border-radius:10px;padding:18px;">
+      <p style="margin:0 0 6px 0;font-weight:700;color:#1f2937;">1. This module (recommended)</p>
+      <p style="margin:0;font-size:14px;color:#4b5563;">Install it and point your devices at the endpoint it adds:<br><code style="color:#1f2937;background:#f3f4f6;padding:2px 6px;border-radius:4px;font-size:13px;">POST https://&lt;your-odoo&gt;/cams/biometric-api3.0/?db=&lt;database&gt;</code><br>Employee mapping, check-in/out logic, duplicates, offline ordering and device security are handled for you. No code.</p>
+    </div>
+    <div style="border:1px solid #e5e7eb;border-top:4px solid #714b67;border-radius:10px;padding:18px;">
+      <p style="margin:0 0 6px 0;font-weight:700;color:#1f2937;">2. Odoo's built-in JSON-2 API</p>
+      <p style="margin:0;font-size:14px;color:#4b5563;">Odoo 20 exposes every model at <code style="color:#1f2937;background:#f3f4f6;padding:2px 6px;border-radius:4px;font-size:13px;">/json/2/&lt;model&gt;/&lt;method&gt;</code> with an API key. Your own middleware receives the Cams callback and writes <code style="color:#1f2937;background:#f3f4f6;padding:2px 6px;border-radius:4px;font-size:13px;">hr.attendance</code> records &mdash; you build the mapping and in/out logic.</p>
+    </div>
+  </div>
+  <p style="margin:0 0 8px 0;font-size:14px;color:#4b5563;">Example: create a check-in with the built-in API (times in UTC; create an API key under <em>Preferences &rsaquo; Account Security</em>):</p>
+  <pre style="margin:0 0 10px 0;background:#1f2937;color:#e5e7eb;border-radius:8px;padding:14px 16px;font-size:12.5px;line-height:1.6;overflow-x:auto;white-space:pre;">curl -X POST https://&lt;your-odoo&gt;/json/2/hr.attendance/create   -H "Authorization: bearer &lt;API_KEY&gt;"   -H "X-Odoo-Database: &lt;database&gt;"   -H "Content-Type: application/json"   -d '{"vals_list": [{"employee_id": 7, "check_in": "2026-12-03 03:31:04"}]}'
+
+# check-out: write to the open record returned above
+curl -X POST https://&lt;your-odoo&gt;/json/2/hr.attendance/write   -H "Authorization: bearer &lt;API_KEY&gt;" -H "X-Odoo-Database: &lt;database&gt;"   -H "Content-Type: application/json"   -d '{"ids": [123], "vals": {"check_out": "2026-12-03 12:32:51"}}'</pre>
+  <p style="margin:0;font-size:13px;color:#6b7280;">The API key carries the full rights of its user, so use a dedicated user with Attendance rights only. Odoo's older XML-RPC / JSON-RPC endpoints are being phased out in favour of JSON-2.</p>
+</div>
+
 <!-- ================= FAQ ================= -->
 <h2 style="font-size:26px;font-weight:800;color:#1f2937;margin:0 0 10px 0;">Frequently asked questions</h2>
 <div style="margin-bottom:46px;">
@@ -149,6 +171,7 @@
   <div style="border-bottom:1px solid #e5e7eb;padding:14px 0;"><p style="margin:0 0 4px 0;font-weight:700;color:#1f2937;">What if the internet goes down?</p><p style="margin:0;font-size:14.5px;color:#4b5563;">Punches are stored on the device and synced to Odoo automatically, in order, once connectivity returns.</p></div>
   <div style="border-bottom:1px solid #e5e7eb;padding:14px 0;"><p style="margin:0 0 4px 0;font-weight:700;color:#1f2937;">Can I use CCTV cameras, webcams or phones instead of a terminal?</p><p style="margin:0;font-size:14.5px;color:#4b5563;">Yes. CCTV / AI cameras, webcam face attendance, the Ridger app (fingerprint on any phone) and Cams Crew Mobile (GPS punches) all send attendance through the Cams API &mdash; and anything on the Cams API flows into Odoo.</p></div>
   <div style="border-bottom:1px solid #e5e7eb;padding:14px 0;"><p style="margin:0 0 4px 0;font-weight:700;color:#1f2937;">What is Flextor.ai?</p><p style="margin:0;font-size:14.5px;color:#4b5563;">Flextor.ai is a fingerprint and face authentication controller from the Cams ecosystem. It sits in front of any downstream system &mdash; a vehicle ignition, a door lock, a vending machine &mdash; and only lets it run after a successful biometric match. Each authentication is sent through the Cams API, so it can appear in Odoo like any other attendance punch.</p></div>
+  <div style="border-bottom:1px solid #e5e7eb;padding:14px 0;"><p style="margin:0 0 4px 0;font-weight:700;color:#1f2937;">Odoo already has an API &mdash; why do I need this module?</p><p style="margin:0;font-size:14.5px;color:#4b5563;">Odoo's built-in API can create attendance records, but it knows nothing about attendance devices. This module adds what a device integration needs: a ready endpoint for real-time Cams punches, per-device service tag and token security (instead of one all-powerful API key), mapping device user IDs to Odoo employees, working out check-in vs check-out with each device's time zone, filtering duplicate punches, ordering delayed offline punches, and routing to the right database on multi-database servers. Without it you would have to build and host that middleware yourself.</p></div>
   <div style="padding:14px 0;"><p style="margin:0 0 4px 0;font-weight:700;color:#1f2937;">Is the Odoo module free?</p><p style="margin:0;font-size:14.5px;color:#4b5563;">Yes. No integration charge &mdash; only the per-device API activation and license apply.</p></div>
 </div>
 
@@ -162,7 +185,7 @@
 </div>
 
 <p style="font-size:12px;color:#6b7280;text-align:center;margin:24px 0 0 0;line-height:1.8;">
-  Biometric attendance Odoo &bull; Hikvision Odoo &bull; Suprema Odoo &bull; Mobile GPS attendance &bull; CCTV face attendance Odoo &bull; Webcam attendance &bull; Fleet biometrics &bull; Fingerprint car ignition &bull; Face recognition door lock &bull; Biometric vending machine &bull; Biometrics attendance integration &bull; ZKTeco Odoo integration &bull; eSSL Odoo &bull; Fingerprint attendance Odoo &bull; Face recognition attendance &bull; Attendance machine Odoo &bull; Time clock &bull; HR attendance device sync
+  Biometric attendance Odoo &bull; Hikvision Odoo &bull; Suprema Odoo &bull; Mobile GPS attendance &bull; CCTV face attendance Odoo &bull; Webcam attendance &bull; Fleet biometrics &bull; Fingerprint car ignition &bull; Face recognition door lock &bull; Biometric vending machine &bull; Biometrics attendance integration &bull; ZKTeco Odoo integration &bull; eSSL Odoo &bull; Fingerprint attendance Odoo &bull; Face recognition attendance &bull; Attendance machine Odoo &bull; Time clock &bull; HR attendance device sync &bull; Odoo attendance API &bull; Odoo 20 JSON-2 API hr.attendance
 </p>
 
 </div>
