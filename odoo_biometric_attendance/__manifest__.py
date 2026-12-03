@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 {
-    'name': "Biometric Attendance - ZKTeco, eSSL, Cams Biometrics Device Integration with Odoo HR Attendance",
+    'name': "Biometric Attendance for Odoo – ZKTeco, Hikvision, Suprema, eSSL & 90+ Brands",
     'summary': "Biometric attendance machine integration: sync fingerprint, face recognition and card punches from ZKTeco, eSSL, Cams Biometrics and other attendance devices to Odoo HR Attendance in real time",
     'description': """
         The module is developed based on the Cams biometric web api as documented at https://camsunit.com/application/biometric-web-api.html. It receives the biometric attendance on realtime and integrates with hr.attendance module. 
