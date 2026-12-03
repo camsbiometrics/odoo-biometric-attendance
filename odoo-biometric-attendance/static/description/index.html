@@ -1,30 +1,180 @@
-<div class="row" style="margin: 0;position: relative;color: #000;background-position: center;background: #ffffff;border-bottom: 1px solid #e4e4e4;text-align: center; margin: auto; justify-content: center;">    
-  <a  href="http://camsunit.com/product/home.html" target="_blank">
-    <img src="cams-biometrics-banner.png" style=" width: 293px; padding: 1rem 0rem; margin: auto" alt="cams biometrics banner">
-  </a> 
+<div id="cams_desc" style="max-width:1000px;margin:0 auto;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#0b1220;color:#cbd5e1;line-height:1.65;border-radius:16px;padding:48px 44px;">
+
+<style>
+#cams_desc .cams-card{transition:transform .15s ease,border-color .15s ease;}
+#cams_desc .cams-card:hover{transform:translateY(-3px);border-color:#22d3ee !important;}
+#cams_desc a.cams-btn:hover{filter:brightness(1.1);}
+#cams_desc a.cams-link:hover{text-decoration:underline;}
+@media (max-width:760px){
+  #cams_desc{padding:28px 18px !important;}
+  #cams_desc .cams-g3,#cams_desc .cams-g2{grid-template-columns:1fr !important;}
+  #cams_desc .cams-g4{grid-template-columns:1fr 1fr !important;}
+  #cams_desc .cams-h1{font-size:30px !important;}
+}
+</style>
+
+<!-- ================= HERO ================= -->
+<div style="display:inline-block;background:#ffffff;border-radius:10px;padding:8px 16px;margin-bottom:26px;">
+  <img src="cams-biometrics-banner.png" alt="Cams Biometrics - biometric attendance integration for Odoo" style="display:block;height:30px;width:auto;">
+</div>
+<br>
+<div style="display:inline-block;border:1px solid #1f6feb;color:#58a6ff;border-radius:30px;padding:5px 14px;font-size:12px;font-weight:700;letter-spacing:.5px;margin-bottom:18px;">&#9679; LIVE PUNCH STREAM &bull; ODOO HR ATTENDANCE</div>
+<h1 class="cams-h1" style="font-size:44px;line-height:1.1;font-weight:800;color:#ffffff;margin:0 0 16px 0;letter-spacing:-.5px;">
+  Biometric Attendance for Odoo &mdash;<br>
+  <span style="background:linear-gradient(90deg,#22d3ee,#a78bfa);-webkit-background-clip:text;background-clip:text;color:#22d3ee;-webkit-text-fill-color:transparent;">streamed in real time.</span>
+</h1>
+<p style="font-size:18px;max-width:680px;margin:0 0 26px 0;">
+  Connect <strong style="color:#fff;">ZKTeco, eSSL, Cams Biometrics</strong> and hundreds of other fingerprint, face recognition and RFID card attendance machines to Odoo HR Attendance over one secure HTTPS API. No ADMS server. No vendor software. No CSV imports.
+</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:30px;">
+  <a class="cams-btn" href="https://wa.me/919840941006" style="background:linear-gradient(90deg,#22d3ee,#6366f1);color:#0b1220;font-size:15px;font-weight:800;text-decoration:none;border-radius:9px;padding:13px 22px;">Get a free demo &rarr;</a>
+  <a class="cams-btn" href="https://developer.camsbiometrics.com" style="border:1px solid #334155;color:#e2e8f0;font-size:15px;font-weight:700;text-decoration:none;border-radius:9px;padding:12px 22px;">Check my device compatibility</a>
 </div>
 
-<h1 style="font-size: 28px;"> Biometric Integration Module with Odoo</h1>
-<p>Introducing our enhanced module that seamlessly integrates biometric attendance machines with the Odoo server. With this module, you can manage your biometric devices directly from Odoo without the need for any local or cloud software. Let's explore the key features and benefits:</p>
+<!-- live feed (illustrative) -->
+<div style="background:#111a2e;border:1px solid #1e293b;border-radius:12px;padding:18px 20px;font:13.5px/1.95 Consolas,'Courier New',monospace;margin-bottom:12px;overflow-x:auto;">
+  <span style="color:#64748b;">09:01:04</span> <span style="color:#22d3ee;">ZKTeco &middot; Lobby</span> &rarr; <span style="color:#4ade80;">check_in</span>&nbsp; employee #1042<br>
+  <span style="color:#64748b;">09:01:07</span> <span style="color:#22d3ee;">eSSL &middot; Plant gate</span> &rarr; <span style="color:#4ade80;">check_in</span>&nbsp; employee #2207<br>
+  <span style="color:#64748b;">18:02:51</span> <span style="color:#22d3ee;">Cams &middot; Branch 4</span> &rarr; <span style="color:#f472b6;">check_out</span> employee #0381<br>
+  <span style="color:#64748b;">18:02:52</span> <span style="color:#a78bfa;">odoo</span> &rarr; hr.attendance updated <span style="color:#4ade80;">&#10003;</span>
+</div>
+<p style="font-size:12px;color:#64748b;margin:0 0 30px 0;">Illustration of punches arriving in Odoo.</p>
 
-<h2 style="font-size: 24px;">1. Real-time Data Sync:</h2>
-<p>The attendance/punch data from the biometric devices is instantly pushed to the HR Attendance module in Odoo. This ensures accurate and up-to-date records without any delay.</p>
+<!-- stats -->
+<div class="cams-g4" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:48px;">
+  <div style="background:#111a2e;border:1px solid #1e293b;border-radius:12px;padding:18px;text-align:center;"><div style="font-size:28px;font-weight:800;color:#22d3ee;">&lt;1s</div><div style="font-size:13px;color:#94a3b8;">Punch to Odoo</div></div>
+  <div style="background:#111a2e;border:1px solid #1e293b;border-radius:12px;padding:18px;text-align:center;"><div style="font-size:28px;font-weight:800;color:#22d3ee;">100%</div><div style="font-size:13px;color:#94a3b8;">Device coverage</div></div>
+  <div style="background:#111a2e;border:1px solid #1e293b;border-radius:12px;padding:18px;text-align:center;"><div style="font-size:28px;font-weight:800;color:#22d3ee;">0</div><div style="font-size:13px;color:#94a3b8;">Software to install</div></div>
+  <div style="background:#111a2e;border:1px solid #1e293b;border-radius:12px;padding:18px;text-align:center;"><div style="font-size:28px;font-weight:800;color:#22d3ee;">13&ndash;20</div><div style="font-size:13px;color:#94a3b8;">Odoo versions</div></div>
+</div>
 
-<h2 style="font-size: 24px;">2. Wide Compatibility:</h2>
-<p>Our module supports various biometric machines, including all the cams biometric machines listed at Cams Products. It also extends support to approximately 90% of ZKTeco machines that have ADMS, WDMS, or Web-Server features. You can verify compatibility for other brands at our Developer Bot for Biometric Web API.</p>
+<!-- ================= BEFORE / AFTER ================= -->
+<div class="cams-g2" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:48px;">
+  <div style="background:#1a1220;border:1px solid #4c1d2e;border-radius:12px;padding:22px;">
+    <p style="margin:0 0 10px 0;font-size:12px;font-weight:800;letter-spacing:1.5px;color:#f87171;">WITHOUT THIS MODULE</p>
+    <ul style="margin:0;padding-left:18px;font-size:14.5px;line-height:1.9;">
+      <li>Pull logs off the machine by USB or vendor software</li>
+      <li>Import CSV files into Odoo by hand</li>
+      <li>Keep a Windows PC running ZKTeco / eSSL software</li>
+      <li>Payroll errors from missed or duplicate punches</li>
+    </ul>
+  </div>
+  <div style="background:#0f1f1a;border:1px solid #14532d;border-radius:12px;padding:22px;">
+    <p style="margin:0 0 10px 0;font-size:12px;font-weight:800;letter-spacing:1.5px;color:#4ade80;">WITH CAMS BIOMETRIC ATTENDANCE</p>
+    <ul style="margin:0;padding-left:18px;font-size:14.5px;line-height:1.9;">
+      <li>Check-in / check-out created the moment a finger or face is scanned</li>
+      <li>Works with Odoo Online, Odoo.sh and on-premise</li>
+      <li>Nothing to install on site &mdash; device talks to Odoo over HTTPS</li>
+      <li>Offline punches sync automatically &mdash; no data loss</li>
+    </ul>
+  </div>
+</div>
 
-<h2 style="font-size: 24px;">3. Simplified Setup:</h2>
-<p>You won't need to rely on the manufacturer's software that comes with the biometric attendance machines. Instead, communication occurs seamlessly through a secure HTTP API. Just connect your biometric devices to the internet, and the punches will be recorded directly in Odoo, ensuring a hassle-free setup process.</p>
+<!-- ================= HOW IT WORKS ================= -->
+<h2 style="font-size:12.5px;font-weight:800;letter-spacing:2px;color:#22d3ee;margin:0 0 6px 0;">HOW IT WORKS</h2>
+<h3 style="font-size:28px;font-weight:800;color:#fff;margin:0 0 22px 0;">Live in 3 steps</h3>
+<div class="cams-g3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:48px;">
+  <div class="cams-card" style="background:#111a2e;border:1px solid #1e293b;border-radius:12px;padding:22px;"><div style="font:800 13px Consolas,monospace;color:#a78bfa;margin-bottom:8px;">01</div><h4 style="color:#fff;font-size:17px;margin:0 0 6px 0;">Install the module</h4><p style="font-size:14px;color:#94a3b8;margin:0;">Open Settings and copy the callback URL for your database.</p></div>
+  <div class="cams-card" style="background:#111a2e;border:1px solid #1e293b;border-radius:12px;padding:22px;"><div style="font:800 13px Consolas,monospace;color:#a78bfa;margin-bottom:8px;">02</div><h4 style="color:#fff;font-size:17px;margin:0 0 6px 0;">Activate your device</h4><p style="font-size:14px;color:#94a3b8;margin:0;">Register the machine's service tag &mdash; Native or Hybrid Push.</p></div>
+  <div class="cams-card" style="background:#111a2e;border:1px solid #1e293b;border-radius:12px;padding:22px;"><div style="font:800 13px Consolas,monospace;color:#4ade80;margin-bottom:8px;">03</div><h4 style="color:#fff;font-size:17px;margin:0 0 6px 0;">Map employees</h4><p style="font-size:14px;color:#94a3b8;margin:0;">Link Odoo employees to device user IDs. Punches flow automatically.</p></div>
+</div>
 
-<h2 style="font-size: 24px;">4. Offline Punch Synchronization:</h2>
-<p> If your biometric device goes offline, don't worry. Our module automatically synchronizes any offline punches with Odoo as soon as the device is back online. This guarantees that no attendance data is lost or overlooked.</p>
+<!-- ================= FEATURES ================= -->
+<h2 style="font-size:12.5px;font-weight:800;letter-spacing:2px;color:#22d3ee;margin:0 0 6px 0;">KEY FEATURES</h2>
+<h3 style="font-size:28px;font-weight:800;color:#fff;margin:0 0 22px 0;">Automated time &amp; attendance, end to end</h3>
+<div class="cams-g3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:48px;">
+  <div class="cams-card" style="background:#111a2e;border:1px solid #1e293b;border-radius:12px;padding:22px;"><h4 style="color:#fff;font-size:16.5px;margin:0 0 6px 0;">&#9889; Real-time sync</h4><p style="font-size:14px;color:#94a3b8;margin:0;">Records appear the instant an employee checks in or out.</p></div>
+  <div class="cams-card" style="background:#111a2e;border:1px solid #1e293b;border-radius:12px;padding:22px;"><h4 style="color:#fff;font-size:16.5px;margin:0 0 6px 0;">&#127760; Any brand, any network</h4><p style="font-size:14px;color:#94a3b8;margin:0;">Native Push for verified devices, Hybrid Push for legacy and air-gapped.</p></div>
+  <div class="cams-card" style="background:#111a2e;border:1px solid #1e293b;border-radius:12px;padding:22px;"><h4 style="color:#fff;font-size:16.5px;margin:0 0 6px 0;">&#128274; Secure HTTPS API</h4><p style="font-size:14px;color:#94a3b8;margin:0;">Encrypted transport. No ports to open, no VPN.</p></div>
+  <div class="cams-card" style="background:#111a2e;border:1px solid #1e293b;border-radius:12px;padding:22px;"><h4 style="color:#fff;font-size:16.5px;margin:0 0 6px 0;">&#128260; Offline-safe queue</h4><p style="font-size:14px;color:#94a3b8;margin:0;">Outage punches sync in chronological order when the link returns.</p></div>
+  <div class="cams-card" style="background:#111a2e;border:1px solid #1e293b;border-radius:12px;padding:22px;"><h4 style="color:#fff;font-size:16.5px;margin:0 0 6px 0;">&#127970; Multi-site scale</h4><p style="font-size:14px;color:#94a3b8;margin:0;">One office to thousands of terminals across countries.</p></div>
+  <div class="cams-card" style="background:#111a2e;border:1px solid #1e293b;border-radius:12px;padding:22px;"><h4 style="color:#fff;font-size:16.5px;margin:0 0 6px 0;">&#128176; Payroll-ready</h4><p style="font-size:14px;color:#94a3b8;margin:0;">Clean hr.attendance data for timesheets, overtime and payroll.</p></div>
+</div>
 
-<h2 style="font-size: 24px;">5. Customizable and Scalable:</h2>
-<p>The module can be easily customized to receive user and biometric information from the hardware, offering the flexibility to tailor it to your specific requirements. Additionally, it can handle a large number of biometric devices, making it suitable for businesses of all sizes.</p>
+<!-- ================= VERIFICATION + BRANDS ================= -->
+<h2 style="font-size:12.5px;font-weight:800;letter-spacing:2px;color:#22d3ee;margin:0 0 6px 0;">SUPPORTED HARDWARE</h2>
+<h3 style="font-size:28px;font-weight:800;color:#fff;margin:0 0 18px 0;">Every attendance machine, every brand</h3>
+<div class="cams-g4" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px;">
+  <div style="background:#111a2e;border:1px solid #1e293b;border-radius:10px;padding:14px;text-align:center;color:#fff;font-weight:700;font-size:14.5px;">&#128070; Fingerprint</div>
+  <div style="background:#111a2e;border:1px solid #1e293b;border-radius:10px;padding:14px;text-align:center;color:#fff;font-weight:700;font-size:14.5px;">&#128578; Face recognition</div>
+  <div style="background:#111a2e;border:1px solid #1e293b;border-radius:10px;padding:14px;text-align:center;color:#fff;font-weight:700;font-size:14.5px;">&#9995; Palm / vein</div>
+  <div style="background:#111a2e;border:1px solid #1e293b;border-radius:10px;padding:14px;text-align:center;color:#fff;font-weight:700;font-size:14.5px;">&#128179; RFID card / PIN</div>
+</div>
+<div style="margin-bottom:48px;">
+  <span style="display:inline-block;margin:0 6px 8px 0;padding:7px 13px;border-radius:7px;font-size:13.5px;font-weight:700;border:1px solid #334155;color:#e2e8f0;">Cams Biometrics</span>
+  <span style="display:inline-block;margin:0 6px 8px 0;padding:7px 13px;border-radius:7px;font-size:13.5px;font-weight:700;border:1px solid #334155;color:#e2e8f0;">ZKTeco</span>
+  <span style="display:inline-block;margin:0 6px 8px 0;padding:7px 13px;border-radius:7px;font-size:13.5px;font-weight:700;border:1px solid #334155;color:#e2e8f0;">eSSL</span>
+  <span style="display:inline-block;margin:0 6px 8px 0;padding:7px 13px;border-radius:7px;font-size:13.5px;font-weight:700;border:1px solid #334155;color:#e2e8f0;">Matrix Comsec</span>
+  <span style="display:inline-block;margin:0 6px 8px 0;padding:7px 13px;border-radius:7px;font-size:13.5px;font-weight:700;border:1px solid #334155;color:#e2e8f0;">Suprema</span>
+  <span style="display:inline-block;margin:0 6px 8px 0;padding:7px 13px;border-radius:7px;font-size:13.5px;font-weight:700;border:1px solid #334155;color:#e2e8f0;">Hikvision</span>
+  <span style="display:inline-block;margin:0 6px 8px 0;padding:7px 13px;border-radius:7px;font-size:13.5px;font-weight:700;border:1px solid #334155;color:#e2e8f0;">Anviz</span>
+  <span style="display:inline-block;margin:0 6px 8px 0;padding:7px 13px;border-radius:7px;font-size:13.5px;font-weight:700;border:1px solid #334155;color:#e2e8f0;">Morpho / IDEMIA</span>
+  <span style="display:inline-block;margin:0 6px 8px 0;padding:7px 13px;border-radius:7px;font-size:13.5px;font-weight:700;border:1px solid #334155;color:#e2e8f0;">Virdi</span>
+  <span style="display:inline-block;margin:0 6px 8px 0;padding:7px 13px;border-radius:7px;font-size:13.5px;font-weight:700;border:1px solid #334155;color:#e2e8f0;">Mantra</span>
+  <span style="display:inline-block;margin:0 6px 8px 0;padding:7px 13px;border-radius:7px;font-size:13.5px;font-weight:700;border:1px solid #334155;color:#e2e8f0;">Nitgen</span>
+  <span style="display:inline-block;margin:0 6px 8px 0;padding:7px 13px;border-radius:7px;font-size:13.5px;font-weight:700;border:1px solid #334155;color:#e2e8f0;">Realtime / Startek</span>
+  <span style="display:inline-block;margin:0 6px 8px 0;padding:7px 13px;border-radius:7px;font-size:13.5px;font-weight:700;border:1px solid #334155;color:#e2e8f0;">BioMax</span>
+  <span style="display:inline-block;margin:0 6px 8px 0;padding:7px 13px;border-radius:7px;font-size:13.5px;font-weight:700;border:1px solid #334155;color:#e2e8f0;">Identix</span>
+  <span style="display:inline-block;margin:0 6px 8px 0;padding:7px 13px;border-radius:7px;font-size:13.5px;font-weight:700;border:1px solid #334155;color:#e2e8f0;">SecuGen</span>
+  <span style="display:inline-block;margin:0 6px 8px 0;padding:7px 13px;border-radius:7px;font-size:13.5px;font-weight:700;border:1px solid #334155;color:#e2e8f0;">TimeWatch</span>
+  <span style="display:inline-block;margin:0 6px 8px 0;padding:7px 13px;border-radius:7px;font-size:13.5px;color:#64748b;border:1px dashed #334155;">+ hundreds more</span>
+</div>
 
-<h2 style="font-size: 24px;">6. Valid API License:</h2>
-<p>Please ensure that your biometric device has a valid API license, as described at <a href="https://camsunit.com/product/cams-protocol-update-for-enabling-api-to-biometric-attendance-system.html">https://camsunit.com/product/cams-protocol-update-for-enabling-api-to-biometric-attendance-system.html</a>. This ensures seamless communication and compatibility with our module.</p>
+<!-- ================= DEPLOYMENT ================= -->
+<h2 style="font-size:12.5px;font-weight:800;letter-spacing:2px;color:#22d3ee;margin:0 0 6px 0;">UNIVERSAL DEPLOYMENT</h2>
+<h3 style="font-size:28px;font-weight:800;color:#fff;margin:0 0 18px 0;">Two ways to connect &mdash; 100% coverage</h3>
+<div class="cams-g2" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
+  <div class="cams-card" style="background:#111a2e;border:1px solid #1e293b;border-top:3px solid #4ade80;border-radius:12px;padding:22px;">
+    <p style="margin:0 0 4px 0;font-size:11px;font-weight:800;letter-spacing:2px;color:#4ade80;">NATIVE PUSH</p>
+    <p style="margin:0 0 8px 0;color:#fff;font-weight:700;">Real-time &bull; Direct &bull; Full API</p>
+    <p style="margin:0;font-size:14px;color:#94a3b8;">For devices verified at developer.camsbiometrics.com. Each punch goes straight to Odoo over HTTPS &mdash; sub-second, no intermediary.</p>
+  </div>
+  <div class="cams-card" style="background:#111a2e;border:1px solid #1e293b;border-top:3px solid #a78bfa;border-radius:12px;padding:22px;">
+    <p style="margin:0 0 4px 0;font-size:11px;font-weight:800;letter-spacing:2px;color:#a78bfa;">HYBRID PUSH</p>
+    <p style="margin:0 0 8px 0;color:#fff;font-weight:700;">Legacy &bull; Air-gapped &bull; Any network</p>
+    <p style="margin:0;font-size:14px;color:#94a3b8;">For all other devices. Punches are collected via SDK or database connector and forwarded through the same API.</p>
+  </div>
+</div>
+<p style="font-size:14px;margin:0 0 48px 0;"><a class="cams-link" href="https://forum.camsbiometrics.com/universal-deployment-100-global-device-compatibility-for-biometric-attendance-systems/" style="color:#58a6ff;font-weight:600;text-decoration:none;">Read the Universal Deployment Guide &rarr;</a></p>
 
-<p>Streamline your attendance management process with our integrated solution, eliminating the need for additional software and ensuring accurate attendance records in real-time. Experience the convenience and efficiency of biometric attendance integration with Odoo.</p>
+<!-- ================= PRICING ================= -->
+<div style="background:linear-gradient(135deg,#111a2e,#1a1640);border:1px solid #312e81;border-radius:14px;padding:28px;margin-bottom:48px;">
+  <h2 style="font-size:12.5px;font-weight:800;letter-spacing:2px;color:#22d3ee;margin:0 0 6px 0;">PRICING</h2>
+  <h3 style="font-size:26px;font-weight:800;color:#fff;margin:0 0 10px 0;">Free Odoo module &mdash; pay only per device</h3>
+  <p style="margin:0 0 14px 0;">The module is free (AGPL-3). Each device needs:</p>
+  <ul style="margin:0 0 14px 0;padding-left:18px;font-size:14.5px;line-height:1.9;">
+    <li><strong style="color:#fff;">Native Push:</strong> API Activation (one-time) + API License (1 year, multi-year or lifetime)</li>
+    <li><strong style="color:#fff;">Hybrid Push:</strong> Hybrid Push Setup (one-time) + API License (1 year, multi-year or lifetime)</li>
+  </ul>
+  <a class="cams-link" href="https://forum.camsbiometrics.com/api-activation-and-api-license-understanding-the-charges-for-biometric-device-integration/" style="color:#58a6ff;font-weight:600;text-decoration:none;">API Activation &amp; License guide &rarr;</a>
+</div>
 
-<p>For Customization and Developer Support: <a href="mailto:support@camsunit.com"> support@camsunit.com </a> or whatsapp to <a href="https://wa.me/919840981006">+91-98409-81006</a> <br></p>
+<!-- ================= FAQ ================= -->
+<h2 style="font-size:12.5px;font-weight:800;letter-spacing:2px;color:#22d3ee;margin:0 0 6px 0;">FAQ</h2>
+<h3 style="font-size:28px;font-weight:800;color:#fff;margin:0 0 14px 0;">Frequently asked questions</h3>
+<div style="margin-bottom:48px;">
+  <div style="border-bottom:1px solid #1e293b;padding:14px 0;"><p style="margin:0 0 4px 0;font-weight:700;color:#fff;">How do I connect a ZKTeco biometric machine to Odoo?</p><p style="margin:0;font-size:14.5px;color:#94a3b8;">Install this module, activate the device on the Cams Biometrics API and map employees. ZKTeco devices with ADMS / push support use Native Push; older models use Hybrid Push.</p></div>
+  <div style="border-bottom:1px solid #1e293b;padding:14px 0;"><p style="margin:0 0 4px 0;font-weight:700;color:#fff;">Does it work with eSSL attendance machines?</p><p style="margin:0;font-size:14.5px;color:#94a3b8;">Yes &mdash; eSSL fingerprint and face devices, plus Identix, BioMax, Matrix and many more.</p></div>
+  <div style="border-bottom:1px solid #1e293b;padding:14px 0;"><p style="margin:0 0 4px 0;font-weight:700;color:#fff;">Does it work with Odoo Online and Odoo.sh?</p><p style="margin:0;font-size:14.5px;color:#94a3b8;">Yes. The device pushes to Odoo over HTTPS, so Odoo never needs to reach your local network.</p></div>
+  <div style="border-bottom:1px solid #1e293b;padding:14px 0;"><p style="margin:0 0 4px 0;font-weight:700;color:#fff;">Do I need a PC running on site?</p><p style="margin:0;font-size:14.5px;color:#94a3b8;">Not for Native Push. Hybrid Push may use a small push service on a local computer for legacy or air-gapped machines.</p></div>
+  <div style="border-bottom:1px solid #1e293b;padding:14px 0;"><p style="margin:0 0 4px 0;font-weight:700;color:#fff;">What if the internet goes down?</p><p style="margin:0;font-size:14.5px;color:#94a3b8;">Punches are stored on the device and synced to Odoo automatically, in order, once connectivity returns.</p></div>
+  <div style="padding:14px 0;"><p style="margin:0 0 4px 0;font-weight:700;color:#fff;">Is the Odoo module free?</p><p style="margin:0;font-size:14.5px;color:#94a3b8;">Yes. No integration charge &mdash; only the per-device API activation and license apply.</p></div>
+</div>
+
+<!-- ================= CTA ================= -->
+<div style="border:1px solid #1f6feb;border-radius:14px;padding:28px 30px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;background:#0f1a33;">
+  <div>
+    <p style="margin:0 0 4px 0;font-size:20px;font-weight:800;color:#fff;">Automate biometric attendance in Odoo today</p>
+    <p style="margin:0;font-size:14px;color:#94a3b8;">Free demo, setup help and customization &mdash; <a class="cams-link" href="https://www.camsbiometrics.com" style="color:#58a6ff;text-decoration:none;font-weight:600;">www.camsbiometrics.com</a></p>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <a class="cams-btn" href="mailto:support@camsbiometrics.com" style="border:1px solid #334155;color:#e2e8f0;font-size:14px;font-weight:700;text-decoration:none;border-radius:9px;padding:12px 18px;">support@camsbiometrics.com</a>
+    <a class="cams-btn" href="https://wa.me/919840941006" style="background:#25d366;color:#0b1220;font-size:14px;font-weight:800;text-decoration:none;border-radius:9px;padding:12px 18px;">WhatsApp +91-98409-41006</a>
+  </div>
+</div>
+
+<p style="font-size:12px;color:#475569;text-align:center;margin:24px 0 0 0;line-height:1.8;">
+  Biometric attendance Odoo &bull; Biometrics attendance integration &bull; ZKTeco Odoo integration &bull; eSSL Odoo &bull; Fingerprint attendance Odoo &bull; Face recognition attendance &bull; Attendance machine Odoo &bull; Time clock &bull; HR attendance device sync
+</p>
+
+</div>
